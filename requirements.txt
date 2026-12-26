@@ -1,0 +1,15 @@
+# API
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+
+# testing and linting
+pytest
+httpx2
+ruff
+
+# demo services
+httpx
+prometheus-client
+pytest-asyncio
