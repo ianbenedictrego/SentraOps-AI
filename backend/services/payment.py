@@ -18,12 +18,16 @@ class ChargeResponse(BaseModel):
 
 charges: dict[str, tuple[ChargeRequest, ChargeResponse]] = {}
 
+@app.get("/health")
+def health():
+    return {"status": "healthy"}
+
 @app.post("/charge", response_model=ChargeResponse)
 async def charge(request: ChargeRequest, idempotency_key: str = Header(min_length=1, max_length=128)):
     if idempotency_key in charges:
         original, result = charges[idempotency_key]
         if original != request:
-            raise HTTPException(400, "Key already used in a different charge")
+            raise HTTPException(409, "Key already used in a different charge")
         return result
 
     if request.card_token == "token_declined":
