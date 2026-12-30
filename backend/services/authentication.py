@@ -10,10 +10,7 @@ bearer = HTTPBearer(auto_error=False)
 
 TOKEN_LIFETIME_SECONDS = 3600
 
-# Fake accounts for the simulation. Never put real passwords in code.
 USERS = {"ada": "ada-demo", "grace": "grace-demo"}
-
-# token -> (username, expiry time)
 sessions: dict[str, tuple[str, float]] = {}
 
 
